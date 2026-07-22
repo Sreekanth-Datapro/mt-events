@@ -8,15 +8,15 @@ export default function LoadingScreen({ onDone }: { onDone: () => void }) {
 
   useEffect(() => {
     const start = performance.now();
-    const dur = 2000;
+    const dur = 400; // Ultra-fast 400ms load screen transition for instant startup feel
     let raf = 0;
     const tick = (now: number) => {
       const p = Math.min((now - start) / dur, 1);
       setProgress(Math.round(p * 100));
       if (p < 1) raf = requestAnimationFrame(tick);
       else {
-        setTimeout(() => setDone(true), 200);
-        setTimeout(onDone, 900);
+        setDone(true);
+        onDone();
       }
     };
     raf = requestAnimationFrame(tick);

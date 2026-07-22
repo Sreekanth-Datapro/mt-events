@@ -8,6 +8,7 @@ import SectionHeading from '../components/SectionHeading';
 import { CONTACT, STATS } from '../data/content';
 import { useCountUp } from '../hooks/useCountUp';
 import { useQuote } from '../context/QuoteContext';
+import SEO from '../components/SEO';
 
 // OUR PRINCIPLES DATA
 const PRINCIPLES = [
@@ -18,40 +19,40 @@ const PRINCIPLES = [
   },
   {
     icon: ShieldCheck,
-    title: 'Cultural Integrity & Fusion',
-    desc: 'Honoring regional folk and classical roots while seamlessly infusing high-octane cinematic power and modern stage energy.',
+    title: 'Professional Discipline',
+    desc: 'Our dancers exhibit strict punctuality, uniform costume standards, and professional conduct from green rooms to stage bows.',
   },
   {
     icon: Flame,
-    title: 'Audience Wow Factor',
-    desc: 'Engaging, electric performances designed to captivate audiences from the opening beat to the breathtaking grand finale.',
+    title: 'Vibrant Costumes & Props',
+    desc: 'We utilize rich custom costumes and traditional props to elevate each dance act, matching the specific theme of the event.',
   },
   {
     icon: Zap,
-    title: 'Punctuality & Professionalism',
-    desc: 'On-time stage arrival, custom prop coordination, costume styling support, and zero-compromise show execution.',
+    title: 'Seamless Sound & Stage FX',
+    desc: 'We synchronize all live performances with modern lighting, background LED displays, and custom-mixed sound files.',
   },
 ];
 
-// OUR PROCESS DATA
+// PROCESS STEPS
 const PROCESS_STEPS = [
   {
     step: '01',
     icon: CalendarCheck,
-    title: 'Consultation & Concept',
-    desc: 'We discuss your event theme, audience expectations, venue setup, and preferred dance styles or song selections.',
+    title: 'Troupe Consultation',
+    desc: 'We align on show themes, dancer counts, scheduling, location logistics, and direct performance budget criteria.',
   },
   {
     step: '02',
     icon: Palette,
-    title: 'Custom Choreography',
-    desc: 'Our lead choreographers design custom dance routines, group formations, and music edits tailored to your event.',
+    title: 'Choreography Conception',
+    desc: 'Our directors design custom step sheets, sequence music mixes, and tailor costume mockups to fit the show theme.',
   },
   {
     step: '03',
     icon: Layers,
-    title: 'Rehearsal & Styling',
-    desc: 'Intense troupe rehearsals paired with costume selection, prop preparation, and synchronized stage positioning.',
+    title: 'Rigorous Rehearsal',
+    desc: 'Professional dancers practice sync routines, stage entries, prop transitions, and dress previews to ensure visual perfection.',
   },
   {
     step: '04',
@@ -72,8 +73,8 @@ const TIMELINE = [
 const ACHIEVEMENTS = [
   { icon: Trophy, value: '500+', label: 'Dance Shows Performed' },
   { icon: Heart, value: '100+', label: 'Happy Clients' },
-  { icon: Users, value: '50+', label: 'Professional Dancers' },
-  { icon: Award, value: '10+', label: 'Years of Excellence' },
+  { icon: Award, value: '10+', label: 'Years of Experience' },
+  { icon: Users, value: '50+', label: 'Trained Troupe Dancers' },
 ];
 
 function Counter({ value }: { value: number }) {
@@ -84,8 +85,26 @@ function Counter({ value }: { value: number }) {
 export default function AboutPage() {
   const { openQuote } = useQuote();
 
+  const aboutSchema = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "MT EVENTS",
+      "founder": "MAHESH Thavineni",
+      "foundingDate": "2020",
+      "foundingLocation": "Pathavalasa, Anakapalli"
+    }
+  };
+
   return (
     <>
+      <SEO
+        title="About Us — MT EVENTS | Professional Dance Troupe & Choreographers"
+        description="Learn about MT EVENTS, founded by MAHESH Thavineni. We are a professional dance troupe delivering folk, classical & cinematic stage shows across AP & Telangana since 2020."
+        canonicalUrl="https://www.mtevents.in/about"
+        schemaData={aboutSchema}
+      />
       <PageHero
         variant="about"
         badge="About Us • Behind The Scenes"

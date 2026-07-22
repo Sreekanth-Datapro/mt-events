@@ -6,6 +6,7 @@ import SectionHeading from '../components/SectionHeading';
 import TrustedBrands from '../components/home/TrustedBrands';
 import PlanYourEvent from '../components/home/PlanYourEvent';
 import { GALLERY, GALLERY_CATEGORIES } from '../data/content';
+import SEO from '../components/SEO';
 
 const VIDEO_GALLERY = [
   { id: 'v1', title: 'Stage Show Highlights', category: 'Stage Show', thumb: '/hero-main.jpg' },
@@ -19,15 +20,28 @@ export default function GalleryPage() {
 
   const items = active === 'All' ? GALLERY : GALLERY.filter((g) => g.category === active);
 
+  const gallerySchema = {
+    "@context": "https://schema.org",
+    "@type": "ImageGallery",
+    "name": "MT EVENTS Performance Gallery",
+    "description": "Photos and videos of folk, classical, wedding sangeet, and live auditorium dance shows."
+  };
+
   return (
     <>
+      <SEO
+        title="Performance Gallery — MT EVENTS | Photos & Live Dance Video Recaps"
+        description="Explore our photo & video gallery of live stage performances, traditional folk acts, corporate fests, sangeet choreographies, and temple festival shows."
+        canonicalUrl="https://www.mtevents.in/gallery"
+        schemaData={gallerySchema}
+      />
       <PageHero
         variant="signature"
         badge="Performance Gallery"
         title="Moments Of Pure"
         italicTitle="Stage Brilliance."
         subtitle="A visual journey through village festival dance shows, folk performances, wedding sangeets, and live stage spectacles across AP & Telangana."
-        image="https://images.pexels.com/photos/167636/pexels-photo-167636.jpeg?auto=compress&cs=tinysrgb&w=1600"
+        image="/marriage-events.jpg"
         secondaryImage="/our-story.jpg"
         actionPrimaryText="Explore Photo & Video"
         actionSecondaryText="Book Dance Troupe"
@@ -60,15 +74,17 @@ export default function GalleryPage() {
             {items.map((g, i) => (
               <motion.button
                 key={g.id}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: (i % 6) * 0.05 }}
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.3, delay: (i % 6) * 0.03 }}
                 onClick={() => setLightbox(g.id)}
                 className="group relative aspect-[4/3] w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] overflow-hidden rounded-2xl border-2 border-gold/30 bg-navy shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-1.5 block text-left cursor-pointer"
               >
-                <img src={g.src} alt={g.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                <img
+                  src={g.src}
+                  alt={g.title}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
                 
                 {/* Dark Gradient Overlay for Maximum Text Readability */}
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/35 to-transparent opacity-85 transition-opacity group-hover:opacity-95" />
@@ -108,13 +124,16 @@ export default function GalleryPage() {
             {VIDEO_GALLERY.map((v, i) => (
               <motion.div
                 key={v.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: i * 0.05 }}
                 className="group relative aspect-video overflow-hidden rounded-3xl border-2 border-gold/30 bg-navy shadow-xl transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 cursor-pointer"
               >
-                <img src={v.thumb} alt={v.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                <img
+                  src={v.thumb}
+                  alt={v.title}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
                 
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/40 to-transparent" />
                 

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Star, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import { TESTIMONIALS } from '../data/content';
+import SEO from '../components/SEO';
 
 export default function TestimonialsPage() {
   const [idx, setIdx] = useState(0);
@@ -16,6 +17,11 @@ export default function TestimonialsPage() {
 
   return (
     <>
+      <SEO
+        title="Client Testimonials — MT EVENTS | Reviews & Success Stories"
+        description="Read real reviews from our clients: college fest organizers, wedding couples, corporate hosts, and temple festival organizers recommending MT EVENTS dance troupe."
+        canonicalUrl="https://www.mtevents.in/testimonials"
+      />
       <PageHero
         badge="Testimonials"
         title="Applause From Our"

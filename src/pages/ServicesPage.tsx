@@ -5,14 +5,44 @@ import HowWeWork from '../components/services/HowWeWork';
 import SignaturePackages from '../components/services/SignaturePackages';
 import { SERVICES } from '../data/content';
 import { useQuote } from '../context/QuoteContext';
+import SEO from '../components/SEO';
 
 const BENEFITS = ['Free Consultation', 'Custom Choreography', 'Costume & Prop Support', '50+ Trained Dancers'];
 
 export default function ServicesPage() {
   const { openQuote } = useQuote();
 
+  const servicesSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "MT EVENTS Dance Performances",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "MT EVENTS"
+    },
+    "areaServed": ["Andhra Pradesh", "Telangana"],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Dance Shows Catalog",
+      "itemListElement": SERVICES.map((s) => ({
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": s.title,
+          "description": s.desc
+        }
+      }))
+    }
+  };
+
   return (
     <>
+      <SEO
+        title="Dance Shows & Services — MT EVENTS | Sangeet, Folk & Stage Productions"
+        description="Browse professional dance performances by MT EVENTS: Jatara folk dance, traditional Dappu & Lambadi, royal wedding sangeet, and mega auditorium stage shows."
+        canonicalUrl="https://www.mtevents.in/services"
+        schemaData={servicesSchema}
+      />
       <PageHero
         variant="services"
         badge="Dance Shows & Services"

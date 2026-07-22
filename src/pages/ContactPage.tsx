@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin, Send, MessageCircle, ChevronDown, User, Calendar, Tag, DollarSign, MessageSquare, CheckCircle, Instagram } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import SectionHeading from '../components/SectionHeading';
 import { FAQS, CONTACT } from '../data/content';
 import { fireConfetti } from '../utils/confetti';
+import SEO from '../components/SEO';
 
 const DANCE_TYPES = [
   'Village Festival Dance', 'Traditional Folk Dance', 'Cinematic Dance Show',
@@ -19,6 +20,24 @@ export default function ContactPage() {
 
   const update = (k: string, v: string) => setForm((f) => ({ ...f, [k]: v }));
 
+  const contactSchema = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "mainEntity": {
+      "@type": "LocalBusiness",
+      "name": "MT EVENTS",
+      "telephone": "+919177855953",
+      "email": "thavinenimahesh0@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Pathavalasa, K.Kotapadu(M)",
+        "addressLocality": "Anakapalli",
+        "addressRegion": "Andhra Pradesh",
+        "addressCountry": "IN"
+      }
+    }
+  };
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setSent(true);
@@ -28,6 +47,12 @@ export default function ContactPage() {
 
   return (
     <>
+      <SEO
+        title="Contact & Troupe Booking — MT EVENTS | Hire Dance Crew"
+        description="Book MT EVENTS dance troupe for your next event. Contact Founder MAHESH Thavineni for sangeet choreography, folk dances, festival shows, and stage performances."
+        canonicalUrl="https://www.mtevents.in/contact"
+        schemaData={contactSchema}
+      />
       <PageHero
         variant="contact"
         badge="Get In Touch • Direct Booking"
@@ -179,13 +204,12 @@ export default function ContactPage() {
                     <ChevronDown className="h-5 w-5" />
                   </motion.span>
                 </button>
-                <AnimatePresence>
                   {openFaq === i && (
                     <motion.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
+                      transition={{ duration: 0.2 }}
                       className="overflow-hidden"
                     >
                       <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-1 border-t border-gold/15">
@@ -193,7 +217,6 @@ export default function ContactPage() {
                       </div>
                     </motion.div>
                   )}
-                </AnimatePresence>
               </motion.div>
             ))}
           </div>
