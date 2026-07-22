@@ -2,12 +2,13 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ZoomIn, ArrowRight, Sparkles } from 'lucide-react';
 import { GALLERY, GALLERY_CATEGORIES } from '../../data/content';
+import { useNavigate } from 'react-router-dom';
 import SectionHeading from '../../components/SectionHeading';
-import { navigate } from '../../hooks/useRoute';
 
 export default function Gallery() {
   const [active, setActive] = useState('All');
   const [lightbox, setLightbox] = useState<number | null>(null);
+  const navigate = useNavigate();
 
   const filtered = active === 'All' ? GALLERY : GALLERY.filter((g) => g.category === active);
   const items = filtered.slice(0, 6); // Curated Home Page subset
@@ -75,7 +76,7 @@ export default function Gallery() {
         {/* Action Button to View Full Gallery Page */}
         <div className="mt-12 text-center">
           <button
-            onClick={() => navigate('gallery')}
+            onClick={() => navigate('/gallery')}
             className="btn-gold px-8 py-3.5 text-xs sm:text-sm font-bold shadow-xl inline-flex items-center gap-2.5 hover:scale-105 transition-all"
           >
             <span>View Full Dance Gallery (All Photos & Videos)</span>

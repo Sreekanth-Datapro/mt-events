@@ -1,11 +1,12 @@
 import { motion } from 'framer-motion';
 import { Check, ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { PREMIUM_SHOW, SERVICES } from '../../data/content';
 import { useQuote } from '../../context/QuoteContext';
-import { navigate } from '../../hooks/useRoute';
 
 export default function PremiumPerformances() {
   const { openQuote } = useQuote();
+  const navigate = useNavigate();
 
   return (
     <section id="premium" className="relative section-pad overflow-hidden bg-white">
@@ -78,7 +79,7 @@ export default function PremiumPerformances() {
             <button onClick={openQuote} className="btn-gold">
               Book A Dance Show
             </button>
-            <button onClick={() => navigate('services')} className="btn-ghost">
+            <button onClick={() => navigate('/services')} className="btn-ghost">
               View All Shows <ArrowRight className="h-4 w-4" />
             </button>
           </div>

@@ -1,10 +1,12 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { SERVICES } from '../../data/content';
 import SectionHeading from '../../components/SectionHeading';
-import { navigate } from '../../hooks/useRoute';
 
 export default function Services() {
+  const navigate = useNavigate();
+
   return (
     <section id="services" className="relative section-pad bg-warm/30">
       <div className="mx-auto max-w-7xl">
@@ -46,7 +48,7 @@ export default function Services() {
 
               <div className="px-6 pb-6 pt-2 text-left border-t border-gold/15">
                 <button
-                  onClick={() => navigate('services')}
+                  onClick={() => navigate('/services')}
                   className="inline-flex items-center gap-2 font-poppins text-xs font-bold uppercase tracking-wider text-navy transition-all group-hover:text-gold"
                 >
                   <span>Explore Performance Details</span>
@@ -58,7 +60,7 @@ export default function Services() {
         </div>
 
         <div className="mt-14 text-center">
-          <button onClick={() => navigate('services')} className="btn-gold px-8 py-3.5 text-xs sm:text-sm font-bold shadow-xl inline-flex items-center gap-2.5 hover:scale-105 transition-all">
+          <button onClick={() => navigate('/services')} className="btn-gold px-8 py-3.5 text-xs sm:text-sm font-bold shadow-xl inline-flex items-center gap-2.5 hover:scale-105 transition-all">
             <span>View Full Dance Show Catalog</span>
             <ArrowRight className="h-4 w-4" />
           </button>

@@ -1,8 +1,10 @@
 import { Instagram, Facebook, Youtube, MessageCircle, MapPin, Phone, Mail, Send } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import Logo from './Logo';
 import { useQuote } from '../context/QuoteContext';
 import { CONTACT } from '../data/content';
-import { navigate, type Page } from '../hooks/useRoute';
+
+type Page = 'home' | 'about' | 'services' | 'gallery' | 'contact';
 
 const quickLinks: { label: string; page: Page }[] = [
   { label: 'Home', page: 'home' },
@@ -19,6 +21,8 @@ const danceLinks = [
 
 export default function Footer() {
   const { openQuote } = useQuote();
+  const navigate = useNavigate();
+  const go = (page: Page) => navigate(page === 'home' ? '/' : `/${page}`);
 
   return (
     <footer className="relative border-t border-gold/20 bg-navy px-6 py-16 text-warm md:px-10 lg:px-20">
@@ -54,7 +58,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5">
             {quickLinks.map((l) => (
               <li key={l.page}>
-                <button onClick={() => navigate(l.page)} className="font-poppins text-sm text-warm/80 transition-colors hover:text-gold">
+                <button onClick={() => go(l.page)} className="font-poppins text-sm text-warm/80 transition-colors hover:text-gold">
                   {l.label}
                 </button>
               </li>
@@ -67,7 +71,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5">
             {danceLinks.map((s) => (
               <li key={s}>
-                <button onClick={() => navigate('services')} className="font-poppins text-sm text-warm/80 transition-colors hover:text-gold">
+                <button onClick={() => go('services')} className="font-poppins text-sm text-warm/80 transition-colors hover:text-gold">
                   {s}
                 </button>
               </li>

@@ -2,8 +2,8 @@ import { motion } from 'framer-motion';
 import {
   Users, Lightbulb, Sparkles, Camera, Music, Clock, Smile, type LucideIcon,
 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import SectionHeading from '../../components/SectionHeading';
-import { navigate } from '../../hooks/useRoute';
 
 const FEATURES: { title: string; icon: LucideIcon }[] = [
   { title: 'Pro Choreographers', icon: Users },
@@ -24,6 +24,8 @@ const COLLAGE = [
 ];
 
 export default function About() {
+  const navigate = useNavigate();
+
   return (
     <section id="about" className="relative section-pad bg-warm-100">
       <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
@@ -58,7 +60,7 @@ export default function About() {
             ))}
           </div>
 
-          <button onClick={() => navigate('about')} className="btn-primary mt-9 text-xs">
+          <button onClick={() => navigate('/about')} className="btn-primary mt-9 text-xs">
             Our Story
           </button>
         </div>

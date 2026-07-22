@@ -1,10 +1,11 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles, Star, Trophy, Users, Award } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { HERO_IMAGES } from '../../data/content';
-import { navigate } from '../../hooks/useRoute';
 
 export default function Hero() {
   const main = HERO_IMAGES[0];
+  const navigate = useNavigate();
 
   return (
     <section className="relative overflow-hidden bg-warm pt-24 sm:pt-28 lg:pt-32 pb-14">
@@ -75,11 +76,11 @@ export default function Hero() {
             transition={{ delay: 0.6 }}
             className="pt-2 flex flex-wrap items-center gap-3.5"
           >
-            <button onClick={() => navigate('gallery')} className="btn-primary">
+            <button onClick={() => navigate('/gallery')} className="btn-primary">
               <span>View Gallery</span>
               <ArrowRight className="h-4 w-4" />
             </button>
-            <button onClick={() => navigate('services')} className="btn-ghost">
+            <button onClick={() => navigate('/services')} className="btn-ghost">
               Our Dance Shows
             </button>
           </motion.div>

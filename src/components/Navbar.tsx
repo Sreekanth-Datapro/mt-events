@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Moon, Sun } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import Logo from './Logo';
 import { useQuote } from '../context/QuoteContext';
-import { navigate, type Page } from '../hooks/useRoute';
+
+type Page = 'home' | 'about' | 'services' | 'gallery' | 'contact';
 
 const LINKS: { label: string; page: Page }[] = [
   { label: 'Home', page: 'home' },
@@ -13,10 +15,20 @@ const LINKS: { label: string; page: Page }[] = [
   { label: 'Contact', page: 'contact' },
 ];
 
-export default function Navbar({ theme, onToggleTheme, current }: { theme: string; onToggleTheme: () => void; current: Page }) {
+function getPageFromPath(pathname: string): Page {
+  const path = pathname.replace(/^\//, '').split('/')[0];
+  return path === '' || !['home', 'about', 'services', 'gallery', 'contact'].includes(path)
+    ? 'home'
+    : (path as Page);
+}
+
+export default function Navbar({ theme, onToggleTheme }: { theme: string; onToggleTheme: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
   const { openQuote } = useQuote();
+  const current = getPageFromPath(location.pathname);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -26,7 +38,7 @@ export default function Navbar({ theme, onToggleTheme, current }: { theme: strin
   }, []);
 
   const go = (p: Page) => {
-    navigate(p);
+    navigate(p === 'home' ? '/' : `/${p}`);
     setOpen(false);
   };
 

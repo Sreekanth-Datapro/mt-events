@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles, Camera, Phone, ShieldCheck, Star } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useQuote } from '../context/QuoteContext';
-import { navigate } from '../hooks/useRoute';
 
 export type HeroVariant = 'about' | 'services' | 'gallery' | 'contact' | 'signature' | 'default';
 
@@ -31,9 +31,10 @@ export default function PageHero({
   onSecondaryClick?: () => void;
 }) {
   const { openQuote } = useQuote();
+  const navigate = useNavigate();
 
   const handlePrimary = onPrimaryClick || openQuote;
-  const handleSecondary = onSecondaryClick || (() => navigate('services'));
+  const handleSecondary = onSecondaryClick || (() => navigate('/services'));
 
   return (
     <section className="relative overflow-hidden bg-warm pt-24 sm:pt-28 lg:pt-32 pb-14">
