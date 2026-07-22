@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #002147;
+  --gold: #B8860B;
+  --gold-light: #C5A059;
+  --warm: #FDFCF9;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--warm);
+  color: var(--navy);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF8F4;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #B8860B, #002147);
+  border-radius: 10px;
+}
+
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(184, 134, 11, 0.15);
+    box-shadow: 0 4px 24px rgba(0, 33, 71, 0.06);
+  }
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold-500 via-gold-light to-gold-600;
+  }
+  .gradient-text-gold {
+    @apply text-gold italic;
+  }
+  .gradient-text-dance {
+    @apply text-gold italic font-playfair;
+  }
+  .section-pad {
+    @apply py-10 md:py-14 px-4 sm:px-6 lg:px-12;
+  }
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm font-poppins text-sm font-semibold uppercase tracking-wider text-white overflow-hidden transition-all duration-300 bg-navy;
+  }
+  .btn-primary:hover {
+    background-color: #001A38;
+    box-shadow: 0 8px 24px rgba(0, 33, 71, 0.25);
+    transform: translateY(-2px);
+  }
+  .btn-ghost {
+    @apply relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm font-poppins text-sm font-semibold uppercase tracking-wider text-navy border-2 border-navy transition-all duration-300 hover:bg-navy hover:text-white hover:-translate-y-0.5;
+  }
+  .btn-gold {
+    @apply relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-sm font-poppins text-sm font-semibold uppercase tracking-wider text-navy overflow-hidden transition-all duration-300 bg-gold;
+  }
+  .btn-gold:hover {
+    background-color: #C5A059;
+    box-shadow: 0 8px 24px rgba(184, 134, 11, 0.35);
+    transform: translateY(-2px);
+  }
+  .field-label {
+    @apply mb-1.5 block font-poppins text-xs font-semibold uppercase tracking-wider text-navy;
+  }
+  .nav-link {
+    @apply relative font-poppins text-xs font-semibold uppercase tracking-[0.15em] text-navy/70 dark:text-warm/80 transition-colors hover:text-navy dark:hover:text-gold;
+  }
+  .nav-link-active {
+    @apply text-navy dark:text-gold;
+  }
+  .nav-link-active::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 right-0 h-0.5 bg-gold;
+  }
+  .hero-circle {
+    @apply relative overflow-hidden rounded-full border-[6px] border-gold shadow-gold;
+  }
+  .hero-circle::before {
+    content: '';
+    @apply absolute inset-0 rounded-full border-[3px] border-gold-light/40 m-2 pointer-events-none z-10;
+  }
+  .card-regal {
+    @apply bg-white rounded-lg border border-gold/20 shadow-card transition-all duration-300 hover:shadow-regal hover:-translate-y-1;
+  }
+  .section-eyebrow {
+    @apply inline-block font-poppins text-xs font-semibold uppercase tracking-[0.25em] text-gold mb-3;
+  }
+  .field-input {
+    @apply w-full rounded-sm border border-navy/20 bg-white px-4 py-3 font-poppins text-sm text-navy placeholder:text-charcoal-light outline-none transition-colors focus:border-gold focus:ring-2 focus:ring-gold/20;
+  }
+}
+
+html.dark body {
+  background-color: #00132A;
+  color: #FDFCF9;
+}
+
+html.dark .glass {
+  background: rgba(0, 33, 71, 0.85);
+  border-color: rgba(184, 134, 11, 0.25);
+}
+
+html.dark .btn-ghost {
+  @apply text-warm border-warm hover:bg-warm hover:text-navy;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
